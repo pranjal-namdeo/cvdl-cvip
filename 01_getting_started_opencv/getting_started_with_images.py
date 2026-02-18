@@ -37,3 +37,15 @@ print('\n\n\n', test_image)
 # Display image- dont display the pixel intensity values, but actual image using plt.imshow()
 plt.imshow(test_image)
 plt.colorbar()
+
+boy_img = cv2.imread('./assets/sample_images/boy.jpg', cv2.IMREAD_COLOR)
+# addtional utility functions to display image using opencv
+cv2.imshow('boy', boy_img)
+cv2.namedWindow('boy', cv2.WINDOW_NORMAL)
+cv2.waitKey(0)
+cv2.destroyWindow('boy')
+# cv2.destroyAllWindows()
+
+print(os.getcwd())
+# Saving an Image- Write image to disk
+cv2.imwrite('./assets/saved_outputs/zero_output.jpg', test_image)
