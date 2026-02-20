@@ -38,14 +38,35 @@ print('\n\n\n', test_image)
 plt.imshow(test_image)
 plt.colorbar()
 
+# Addtional utility functions to display image using opencv
+
+# Read the image
 boy_img = cv2.imread('./assets/sample_images/boy.jpg', cv2.IMREAD_COLOR)
-# addtional utility functions to display image using opencv
-cv2.imshow('boy', boy_img)
-cv2.namedWindow('boy', cv2.WINDOW_NORMAL)
-cv2.waitKey(0)
-cv2.destroyWindow('boy')
+
+# display the image using cv2.imshow()
+# cv2.imshow('boy', boy_img)
+
+"""cv2.namedWindow will create a window with the specified name and flag. 
+cv2.WINDOW_NORMAL allows us to resize the window, which is useful for large images that may not fit on the screen."""
+
+# cv2.namedWindow('boy', cv2.WINDOW_NORMAL)
+
+# wait for the user to press a key- 0 means indefinite time, any other values means wait for milliseconds
+# cv2.waitKey(0)
+# # destroy the window after key press
+# cv2.destroyWindow('boy')
 # cv2.destroyAllWindows()
 
 print(os.getcwd())
+
 # Saving an Image- Write image to disk
-cv2.imwrite('./assets/saved_outputs/zero_output.jpg', test_image)
+# cv2.imwrite('./assets/saved_outputs/zero_output.jpg', test_image)
+
+# Color Images
+
+musk = cv2.imread('./assets/sample_images/musk.jpg', cv2.IMREAD_COLOR)
+print(f"Object type: {type(musk)}, shape : {musk.shape}") 
+# musk.shape is a 3 dimensional array, 3rd dimension is color channels(RGB), for a .png image will have 4 channels(RGBA) A=Alpha
+
+# Image Channels
+plt.imshow(musk)
